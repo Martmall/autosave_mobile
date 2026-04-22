@@ -1,0 +1,31 @@
+name: drivehub_mobile
+repository: https://github.com/drivehub/mobile
+
+packages:
+  - apps/*
+  - packages/*
+
+command:
+  bootstrap:
+    runPubspecOverridesCommand: true
+
+scripts:
+  analyze:
+    run: melos exec -- "flutter analyze"
+    description: Run flutter analyze in all packages.
+
+  format:
+    run: melos exec -- "dart format lib test"
+    description: Format all Dart files.
+
+  test:
+    run: melos exec --dir-exists="test" -- "flutter test"
+    description: Run tests in all packages.
+
+  gen:
+    run: melos exec -- "dart run build_runner build --delete-conflicting-outputs"
+    description: Run code generation (freezed, json_serializable, riverpod).
+
+  clean:
+    run: melos exec -- "flutter clean"
+    description: Clean all build artifacts.
